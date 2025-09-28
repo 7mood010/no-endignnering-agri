@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Final Exam | Plant Study Hub</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- Nav -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">🌱 Plant Study Hub</h1>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="quiz.html">Practice Quiz</a></li>
+        <li><a href="final.html" class="active">Final Exam</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="content">
+    <h2>🎓 Final Exam Simulator</h2>
+    <p class="muted">
+      You’ll get a randomized set from a large pool (~70). No feedback until you submit.  
+      <span class="badge">Strict Mode</span>
+    </p>
+
+    <!-- Exam Controls -->
+    <div class="exam-controls">
+      <label for="exam-length">Questions:</label>
+      <select id="exam-length">
+        <option value="25" selected>25</option>
+        <option value="30">30</option>
+        <option value="35">35</option>
+      </select>
+
+      <label for="timer-select">Timer:</label>
+      <select id="timer-select">
+        <option value="off" selected>Off</option>
+        <option value="20">20 min</option>
+        <option value="30">30 min</option>
+        <option value="45">45 min</option>
+      </select>
+
+      <button id="start-exam" class="btn">Start Exam</button>
+    </div>
+
+    <!-- Timer -->
+    <div id="timer" class="timer hidden">Time Left: <span id="time-left"></span></div>
+
+    <!-- Exam Container -->
+    <div id="exam-container"></div>
+
+    <!-- Actions -->
+    <div class="exam-actions hidden" id="exam-actions">
+      <button id="submit-exam" class="btn">Submit Exam</button>
+      <button id="reset-exam" class="btn btn-ghost">Reset</button>
+    </div>
+
+    <!-- Results -->
+    <div id="exam-results" class="hidden">
+      <h3>Exam Report</h3>
+      <p id="exam-score"></p>
+      <details>
+        <summary>Review Answers</summary>
+        <div id="exam-review"></div>
+      </details>
+      <button class="btn" onclick="location.reload()">Try Another Set</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Plant Study Hub. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>
